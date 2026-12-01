@@ -73,44 +73,53 @@ class _FutureProjectsScreenState extends State<FutureProjectsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: Column(
-        children: [
-          const SectionHeader(
-            category: 'SIGAMOS CRECIENDO',
-            number: '04',
-            title: 'Lo que viene',
-            subtitle: 'Las buenas ideas crecen en comunidad. Mirá lo próximo y contanos qué pensás.',
-            background: AppColors.bgFuture,
-          ),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _buildNews(),
-                  const SizedBox(height: 28),
-                  Text(
-                    'Tu opinión',
-                    style: AppText.serif.copyWith(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        body: Column(
+          children: [
+            const SectionHeader(
+              category: 'SIGAMOS CRECIENDO',
+              number: '04',
+              title: 'Lo que viene',
+              subtitle: 'Las buenas ideas crecen en comunidad. Mirá lo próximo y contanos qué pensás.',
+              background: AppColors.bgFuture,
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _buildNews(),
+                    const SizedBox(height: 28),
+                    Text(
+                      'Tu opinión',
+                      style: AppText.serif.copyWith(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'Dejá un comentario y, si querés, una foto de tu Ovikit.',
-                    style: TextStyle(fontSize: 13, color: AppColors.illInkSoft),
-                  ),
-                  const SizedBox(height: 14),
-                  _buildForm(),
-                ],
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Dejá un comentario y, si querés, una foto de tu Ovikit.',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.illInkSoft,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    _buildForm(),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

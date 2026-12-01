@@ -59,51 +59,55 @@ class KnowledgeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return DefaultTabController(
       length: 2,
-      child: Scaffold(
-        backgroundColor: AppColors.background,
-        body: Column(
-          children: [
-            const SectionHeader(
-              category: 'UN MUNDO DE FIBRAS',
-              number: '03',
-              title: 'Explorá la lana',
-              subtitle: 'Mucho más que una fibra. Propiedades, comparaciones y vocabulario.',
-              background: AppColors.bgKnowledge,
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-              child: Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: AppColors.inkBubble,
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: TabBar(
-                  dividerColor: Colors.transparent,
-                  indicatorSize: TabBarIndicatorSize.tab,
-                  indicator: BoxDecoration(
-                    color: AppColors.illInk,
-                    borderRadius: BorderRadius.circular(14),
+      child: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTap: () => FocusScope.of(context).unfocus(),
+        child: Scaffold(
+          backgroundColor: AppColors.background,
+          body: Column(
+            children: [
+              const SectionHeader(
+                category: 'UN MUNDO DE FIBRAS',
+                number: '03',
+                title: 'Explorá la lana',
+                subtitle: 'Mucho más que una fibra. Propiedades, comparaciones y vocabulario.',
+                background: AppColors.bgKnowledge,
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                child: Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: AppColors.inkBubble,
+                    borderRadius: BorderRadius.circular(18),
                   ),
-                  labelColor: AppColors.illPaper,
-                  unselectedLabelColor: AppColors.illInk,
-                  labelStyle: const TextStyle(fontWeight: FontWeight.bold),
-                  tabs: const [
-                    Tab(text: 'Artículos'),
-                    Tab(text: 'Glosario'),
+                  child: TabBar(
+                    dividerColor: Colors.transparent,
+                    indicatorSize: TabBarIndicatorSize.tab,
+                    indicator: BoxDecoration(
+                      color: AppColors.illInk,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    labelColor: AppColors.illPaper,
+                    unselectedLabelColor: AppColors.illInk,
+                    labelStyle: const TextStyle(fontWeight: FontWeight.bold),
+                    tabs: const [
+                      Tab(text: 'Artículos'),
+                      Tab(text: 'Glosario'),
+                    ],
+                  ),
+                ),
+              ),
+              Expanded(
+                child: TabBarView(
+                  children: [
+                    _articleList(),
+                    const _GlossaryWidget(glossary: _glossary),
                   ],
                 ),
               ),
-            ),
-            Expanded(
-              child: TabBarView(
-                children: [
-                  _articleList(),
-                  const _GlossaryWidget(glossary: _glossary),
-                ],
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -180,7 +184,15 @@ class _GlossaryWidget extends StatefulWidget {
 }
 
 class _GlossaryWidgetState extends State<_GlossaryWidget> {
+  final TextEditingController _searchController = TextEditingController();
   String _filter = '';
+
+  //Se libera la memoria
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -203,6 +215,7 @@ class _GlossaryWidgetState extends State<_GlossaryWidget> {
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
           child: TextField(
+            controller: _searchController,
             onChanged: (v) => setState(() => _filter = v),
             style: const TextStyle(color: AppColors.illInk),
             cursorColor: AppColors.illInk,
@@ -210,6 +223,19 @@ class _GlossaryWidgetState extends State<_GlossaryWidget> {
               hintText: 'Buscar término',
               hintStyle: const TextStyle(color: AppColors.illInkSoft),
               prefixIcon: const Icon(Icons.search, color: AppColors.illInkSoft),
+              suffix: _filter.isNotEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: 'Limpiar búsqueda',
+                      onPressed: () {
+                        _searchController.clear();
+                        setState(() => _filter = '');
+                      },
+                      icon: const Icon(
+                        Icons.close,
+                        color: AppColors.illInkSoft,
+                      ),
+                    ),
               filled: true,
               fillColor: AppColors.illPaper,
               contentPadding: const EdgeInsets.symmetric(vertical: 14),
@@ -237,6 +263,8 @@ class _GlossaryWidgetState extends State<_GlossaryWidget> {
                 )
               : ListView.builder(
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
                   itemCount: filtered.length,
                   itemBuilder: (context, i) {
                     final entry = filtered[i];

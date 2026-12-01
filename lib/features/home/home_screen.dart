@@ -37,14 +37,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                IconButton(
-                  tooltip: 'Más información',
-                  icon: const Icon(
-                    Icons.info_outline,
-                    color: AppColors.illInkSoft,
-                  ),
-                  onPressed: () => _go(context, const MasInfoScreen()),
-                ),
+                _infoPill(onTap: () => _go(context, const MasInfoScreen())),
               ],
             ),
             const SizedBox(height: 4),
@@ -60,13 +53,43 @@ class HomeScreen extends StatelessWidget {
 
             // ---------- Tarjetas ----------
             for (final item in items) ...[
-              MenuCard(
-                item: item,
-                onTap: () => _go(context, item.screen()),
-              ),
+              MenuCard(item: item, onTap: () => _go(context, item.screen())),
               const SizedBox(height: 18),
             ],
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _infoPill({required VoidCallback onTap}) {
+    return Material(
+      color: AppColors.illPaper,
+      borderRadius: BorderRadius.circular(999),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: AppColors.paperBorder),
+          ),
+          child: const Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.add, size: 16, color: AppColors.illInk),
+              SizedBox(width: 6),
+              Text(
+                'Sobre de Nosotros',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.illInk,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
