@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:Ovinapp/core/theme/theme.dart';
+import 'package:ovinapp/core/theme/theme.dart';
 
 /// Diálogo que muestra el resumen final de la trivia terminada.
 class TriviaResultDialog extends StatelessWidget {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:Ovinapp/core/theme/theme.dart';
+import 'package:ovinapp/core/theme/theme.dart';
 
 import '../painters/fiber_painter.dart';
 

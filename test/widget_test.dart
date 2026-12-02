@@ -8,6 +8,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:Ovinapp/main.dart';
+import 'package:ovinapp/main.dart';
 
 void main() {}

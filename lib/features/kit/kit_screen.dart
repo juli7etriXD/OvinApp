@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:Ovinapp/core/widgets/widget.dart';
-import 'package:Ovinapp/core/theme/theme.dart';
+import 'package:ovinapp/core/widgets/widget.dart';
+import 'package:ovinapp/core/theme/theme.dart';
 
 import '../about/multimedia_screen.dart';
 

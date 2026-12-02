@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:Ovinapp/core/theme/theme.dart';
+import 'package:ovinapp/core/theme/theme.dart';
 
 /// Control deslizante de zoom con íconos de lupa e indicador de aumento.
 class ZoomControl extends StatelessWidget {

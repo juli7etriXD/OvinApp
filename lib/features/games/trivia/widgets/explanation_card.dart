@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:Ovinapp/core/theme/theme.dart';
+import 'package:ovinapp/core/theme/theme.dart';
 
 /// Tarjeta que muestra la justificación científica de la respuesta
 /// y si expiró el tiempo.

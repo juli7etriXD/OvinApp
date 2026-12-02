@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
-import 'package:Ovinapp/core/theme/theme.dart';
-import 'package:Ovinapp/core/widgets/widget.dart';
+import 'package:ovinapp/core/theme/theme.dart';
+import 'package:ovinapp/core/widgets/widget.dart';
 
 class MultimediaScreen extends StatefulWidget {
   const MultimediaScreen({super.key});
