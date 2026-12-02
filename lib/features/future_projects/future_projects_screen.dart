@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
-import 'package:ovinapp/core/theme/theme.dart';
-import 'package:ovinapp/core/widgets/widget.dart';
+import 'package:Ovinapp/core/theme/theme.dart';
+import 'package:Ovinapp/core/widgets/widget.dart';
 
 class FutureProjectsScreen extends StatefulWidget {
   const FutureProjectsScreen({super.key});

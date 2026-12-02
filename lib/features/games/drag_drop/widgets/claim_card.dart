@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:ovinapp/core/theme/theme.dart';
+import 'package:Ovinapp/core/theme/theme.dart';
 
 /// Tarjeta visual que muestra el texto de una afirmación.
 ///
@@ -12,11 +12,7 @@ class ClaimCard extends StatelessWidget {
   /// Si `true`, se aplica una sombra más pronunciada (estado "levantado").
   final bool lifted;
 
-  const ClaimCard({
-    super.key,
-    required this.text,
-    this.lifted = false,
-  });
+  const ClaimCard({super.key, required this.text, this.lifted = false});
 
   @override
   Widget build(BuildContext context) {
@@ -54,4 +50,3 @@ class ClaimCard extends StatelessWidget {
     );
   }
 }
-

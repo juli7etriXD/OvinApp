@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:ovinapp/core/theme/theme.dart';
+import 'package:Ovinapp/core/theme/theme.dart';
 
 /// Opción de respuesta interactiva con badge de letra (A, B, C...) y feedback visual
 /// al revelarse el resultado.
@@ -95,4 +95,3 @@ class OptionTile extends StatelessWidget {
     );
   }
 }
-

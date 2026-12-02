@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 
-import 'package:ovinapp/core/theme/theme.dart';
+import 'package:Ovinapp/core/theme/theme.dart';
 
 /// Chip en el encabezado que muestra la puntuación actual de aciertos.
 class TriviaScoreChip extends StatelessWidget {
   final int score;
 
-  const TriviaScoreChip({
-    super.key,
-    required this.score,
-  });
+  const TriviaScoreChip({super.key, required this.score});
 
   @override
   Widget build(BuildContext context) {
@@ -36,4 +33,3 @@ class TriviaScoreChip extends StatelessWidget {
     );
   }
 }
-

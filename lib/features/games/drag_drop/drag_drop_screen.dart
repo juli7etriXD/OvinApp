@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:ovinapp/core/theme/theme.dart';
-import 'package:ovinapp/core/widgets/widget.dart';
+import 'package:Ovinapp/core/theme/theme.dart';
+import 'package:Ovinapp/core/widgets/widget.dart';
 
 import 'data/claims_data.dart';
 import 'models/claim.dart';
@@ -258,4 +258,3 @@ class _DragDropScreenState extends State<DragDropScreen> {
     );
   }
 }
-

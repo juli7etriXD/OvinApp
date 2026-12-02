@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:ovinapp/core/theme/theme.dart';
+import 'package:Ovinapp/core/theme/theme.dart';
 
 import '../models/menu_item.dart';
 
@@ -9,11 +9,7 @@ class MenuCard extends StatelessWidget {
   final MenuItem item;
   final VoidCallback onTap;
 
-  const MenuCard({
-    super.key,
-    required this.item,
-    required this.onTap,
-  });
+  const MenuCard({super.key, required this.item, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -109,4 +105,3 @@ class MenuCard extends StatelessWidget {
     );
   }
 }
-

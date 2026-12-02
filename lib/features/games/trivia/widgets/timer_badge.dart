@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:ovinapp/core/theme/theme.dart';
+import 'package:Ovinapp/core/theme/theme.dart';
 
 /// Indicador circular del tiempo restante por pregunta.
 class TimerBadge extends StatelessWidget {
@@ -48,4 +48,3 @@ class TimerBadge extends StatelessWidget {
     );
   }
 }
-

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
-import 'package:ovinapp/core/theme/theme.dart';
-import 'package:ovinapp/core/widgets/widget.dart';
+import 'package:Ovinapp/core/theme/theme.dart';
+import 'package:Ovinapp/core/widgets/widget.dart';
 
 class MultimediaScreen extends StatefulWidget {
   const MultimediaScreen({super.key});
@@ -35,56 +35,53 @@ class _MultimediaScreenState extends State<MultimediaScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return YoutubePlayerScaffold(
-      controller: _controller,
-      aspectRatio: 16 / 9,
-      builder: (context, player) {
-        return Scaffold(
-          backgroundColor: AppColors.background,
-          body: Column(
-            children: [
-              const SectionHeader(
-                category: 'VER Y APRENDER',
-                title: 'Tutoriales',
-                subtitle: 'Mirá las experiencias y guías en video.',
-                background: AppColors.bgKit,
-              ),
-              Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(24),
-                        border: Border.all(color: AppColors.illInk, width: 1.5),
-                      ),
-                      clipBehavior: Clip.antiAlias,
-                      child: player,
-                    ),
-                    const SizedBox(height: 18),
-                    Text(
-                      'Tutorial del Ovikit',
-                      style: AppText.serif.copyWith(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    const Text(
-                      'Usá los controles del reproductor para pausar, ajustar el volumen o pasar a pantalla completa.',
-                      style: TextStyle(
-                        fontSize: 14,
-                        height: 1.45,
-                        color: AppColors.illInkSoft,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: Column(
+        children: [
+          const SectionHeader(
+            category: 'VER Y APRENDER',
+            title: 'Tutoriales',
+            subtitle: 'Mirá las experiencias y guías en video.',
+            background: AppColors.bgKit,
           ),
-        );
-      },
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: AppColors.illInk, width: 1.5),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: YoutubePlayer(
+                    controller: _controller,
+                    aspectRatio: 16 / 9,
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Text(
+                  'Tutorial del Ovikit',
+                  style: AppText.serif.copyWith(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'Usá los controles del reproductor para pausar, ajustar el volumen o pasar a pantalla completa.',
+                  style: TextStyle(
+                    fontSize: 14,
+                    height: 1.45,
+                    color: AppColors.illInkSoft,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

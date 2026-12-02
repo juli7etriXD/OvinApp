@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:ovinapp/core/theme/theme.dart';
+import 'package:Ovinapp/core/theme/theme.dart';
 
 import '../models/fiber_feature.dart';
 import 'feature_card.dart';
@@ -96,4 +96,3 @@ class ExplorePanel extends StatelessWidget {
     );
   }
 }
-

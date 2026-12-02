@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import 'package:ovinapp/core/theme/theme.dart';
-import 'package:ovinapp/core/widgets/widget.dart';
+import 'package:Ovinapp/core/theme/theme.dart';
+import 'package:Ovinapp/core/widgets/widget.dart';
 
 import 'widgets/challenge_panel.dart';
 import 'widgets/explore_panel.dart';
@@ -138,8 +138,7 @@ class _MicroscopeScreenState extends State<MicroscopeScreen> {
                 : 'Mirá de cerca la lana y el acrílico.',
             background: AppColors.bgGames,
             actions: [
-              if (_challenge)
-                ScoreChip(correct: _correct, attempts: _attempts),
+              if (_challenge) ScoreChip(correct: _correct, attempts: _attempts),
             ],
           ),
           Expanded(
@@ -161,8 +160,7 @@ class _MicroscopeScreenState extends State<MicroscopeScreen> {
                       zoom: _zoom,
                       pan: _pan,
                       showMedulla: _showMedulla,
-                      onPanUpdate: (delta) =>
-                          setState(() => _pan += delta),
+                      onPanUpdate: (delta) => setState(() => _pan += delta),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -193,8 +191,7 @@ class _MicroscopeScreenState extends State<MicroscopeScreen> {
                       isWool: _isWool,
                       zoom: _zoom,
                       showMedulla: _showMedulla,
-                      onMedullaChanged: (v) =>
-                          setState(() => _showMedulla = v),
+                      onMedullaChanged: (v) => setState(() => _showMedulla = v),
                     ),
                 ],
               ),
@@ -205,4 +202,3 @@ class _MicroscopeScreenState extends State<MicroscopeScreen> {
     );
   }
 }
-

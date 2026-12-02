@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:ovinapp/core/theme/theme.dart';
-import 'package:ovinapp/core/widgets/widget.dart';
+import 'package:Ovinapp/core/theme/theme.dart';
+import 'package:Ovinapp/core/widgets/widget.dart';
 
 import 'trivia/trivia_screen.dart';
 import 'microscope/microscope_screen.dart';

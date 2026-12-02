@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 
-import 'package:ovinapp/core/theme/theme.dart';
+import 'package:Ovinapp/core/theme/theme.dart';
 
 /// Tarjeta que muestra el enunciado de la pregunta.
 class QuestionCard extends StatelessWidget {
   final String text;
 
-  const QuestionCard({
-    super.key,
-    required this.text,
-  });
+  const QuestionCard({super.key, required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -31,4 +28,3 @@ class QuestionCard extends StatelessWidget {
     );
   }
 }
-

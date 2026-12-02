@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:ovinapp/core/theme/theme.dart';
+import 'package:Ovinapp/core/theme/theme.dart';
 
 import '../models/fiber_feature.dart';
 
@@ -12,11 +12,7 @@ class FeatureCard extends StatelessWidget {
   final FiberFeature feature;
   final Color accent;
 
-  const FeatureCard({
-    super.key,
-    required this.feature,
-    required this.accent,
-  });
+  const FeatureCard({super.key, required this.feature, required this.accent});
 
   @override
   Widget build(BuildContext context) {
@@ -83,4 +79,3 @@ class FeatureCard extends StatelessWidget {
     );
   }
 }
-

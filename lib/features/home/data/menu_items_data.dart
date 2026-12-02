@@ -1,4 +1,4 @@
-import 'package:ovinapp/core/theme/theme.dart';
+import 'package:Ovinapp/core/theme/theme.dart';
 
 import '../models/menu_item.dart';
 import '../painters/home_painters.dart';

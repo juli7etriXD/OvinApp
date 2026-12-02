@@ -1,4 +1,4 @@
-name: ovinapp
+name: Ovinapp
 description: "Una aplicacion que demuestra las propiedas principales de la lana de ovino"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.

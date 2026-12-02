@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import 'package:ovinapp/core/theme/theme.dart';
+import 'package:Ovinapp/core/theme/theme.dart';
 
 // ====================== UTILIDADES DE DIBUJO ======================
 // Todas se dibujan en un lienzo imaginario de 200 x 120 y se escalan proporcionalmente.
@@ -306,4 +306,3 @@ class PencilPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter old) => false;
 }
-

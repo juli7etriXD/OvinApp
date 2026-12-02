@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:ovinapp/core/theme/theme.dart';
-import 'package:ovinapp/core/widgets/widget.dart';
+import 'package:Ovinapp/core/theme/theme.dart';
+import 'package:Ovinapp/core/widgets/widget.dart';
 
 import 'data/trivia_data.dart';
 import 'models/question.dart';
@@ -36,10 +36,9 @@ class _TriviaScreenState extends State<TriviaScreen> {
 
   bool get _timeUp => _showExplanation && _selectedOption == null;
 
-  List<Question> _newQuiz() =>
-      (List<Question>.of(triviaQuestions)..shuffle())
-          .take(_questionsPerGame)
-          .toList();
+  List<Question> _newQuiz() => (List<Question>.of(
+    triviaQuestions,
+  )..shuffle()).take(_questionsPerGame).toList();
 
   @override
   void initState() {
@@ -227,4 +226,3 @@ class _TriviaScreenState extends State<TriviaScreen> {
     );
   }
 }
-
