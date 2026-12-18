@@ -24,7 +24,7 @@ class _SplashScreenState extends State<SplashScreen>
   // Progreso de la barra (una sola vez)
   late final AnimationController _load = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 3600),
+    duration: const Duration(milliseconds: 1500),
   );
 
   late final Animation<double> _progress = CurvedAnimation(

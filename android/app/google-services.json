@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "119226330321",
+    "project_id": "ovinapp-6ed4c",
+    "storage_bucket": "ovinapp-6ed4c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:119226330321:android:02ea999c59b7f86bb229f0",
+        "android_client_info": {
+          "package_name": "com.example.ovinapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2I0W8xJR63_8kOmbnSBSShgSCmV24OTo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

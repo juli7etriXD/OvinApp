@@ -81,7 +81,7 @@ class HomeScreen extends StatelessWidget {
               Icon(Icons.add, size: 16, color: AppColors.illInk),
               SizedBox(width: 6),
               Text(
-                'Sobre de Nosotros',
+                'Sobre Nosotros',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,

@@ -9,7 +9,7 @@ class KnowledgeScreen extends StatelessWidget {
   static const List<Map<String, String>> _articles = [
     {
       'title': 'Propiedades térmicas de la lana',
-      'summary': 'La lana mantiene una temperatura corporal estable gracias a su alta capacidad de aislamiento y a su capacidad de retener hasta 30% de su peso en vapor de agua.',
+      'summary': 'La lana mantiene una temperatura corporal estable gracias a su alta capacidad de aislamiento y a su capacidad de retener hasta 33% de su peso en vapor de agua.',
     },
     {
       'title': 'Higroscopicidad y elasticidad',

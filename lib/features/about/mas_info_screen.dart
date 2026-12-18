@@ -9,6 +9,7 @@ import 'multimedia_screen.dart';
 const String _instagramUrl = 'https://www.instagram.com/ovinosfcv/';
 const String _webUrl =
     'https://sites.google.com/vet.unicen.edu.ar/espacio-de-formacin-integral-p?usp=sharing&pli=1&authuser=0';
+const String _youtubeUrl = 'https://www.youtube.com/@ProyectoOvino';
 
 class MasInfoScreen extends StatelessWidget {
   const MasInfoScreen({super.key});
@@ -67,16 +68,25 @@ class MasInfoScreen extends StatelessWidget {
                 const SizedBox(height: 16),
                 _LinkCard(
                   icon: Icons.play_circle_outline,
-                  accent: AppColors.illYellow,
-                  label: 'Video de presentación',
-                  description:
-                      'Mirá el video del proyecto sin salir de la aplicación.',
-                  action: 'Reproducir video',
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const MultimediaScreen()),
-                  ),
+                  accent: AppColors.danger,
+                  label: 'Youtube',
+                  description: 'Mira nuestros videos explicativos',
+                  action: 'Abrir Youtube',
+                  onTap: () => _openUrl(context, _youtubeUrl),
                 ),
+                //const SizedBox(height: 16),
+                //_LinkCard(
+                //  icon: Icons.play_circle_outline,
+                //  accent: AppColors.illYellow,
+                //  label: 'Video de presentación',
+                //  description:
+                //      'Mirá el video del proyecto sin salir de la aplicación.',
+                //  action: 'Reproducir video',
+                //  onTap: () => Navigator.push(
+                //    context,
+                //    MaterialPageRoute(builder: (_) => const MultimediaScreen()),
+                //  ),
+                //),
               ],
             ),
           ),

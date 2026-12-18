@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
+import 'services/feedback_service.dart';
+
 import 'package:ovinapp/core/theme/theme.dart';
 import 'package:ovinapp/core/widgets/widget.dart';
 
@@ -17,18 +19,52 @@ class _FutureProjectsScreenState extends State<FutureProjectsScreen> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _commentController = TextEditingController();
   File? _selectedImage;
+  bool _isSubmitting = false;
+  bool _educationalUseConsent = false;
 
   Future<void> _pickImage() async {
-    final ImagePicker picker = ImagePicker();
-    final XFile? image = await picker.pickImage(source: ImageSource.gallery);
-    if (image != null) {
+    try {
+      final ImagePicker picker = ImagePicker();
+      final XFile? image = await picker.pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 1280,
+        maxHeight: 1280,
+        imageQuality: 80,
+      );
+      if (!mounted || image == null) return;
       setState(() => _selectedImage = File(image.path));
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: AppColors.wrongBorder,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          content: const Text(
+            'No se pudo acceder a la galería.',
+            style: TextStyle(color: AppColors.illPaper),
+          ),
+        ),
+      );
     }
   }
 
-  void _submit() {
-    if (_formKey.currentState?.validate() ?? false) {
-      // En producción, aquí se enviaría a un backend.
+  Future<void> _submit() async {
+    if (!(_formKey.currentState?.validate() ?? false) || _isSubmitting) return;
+
+    setState(() => _isSubmitting = true);
+
+    try {
+      await FeedbackService.submitFeedback(
+        comment: _commentController.text,
+        image: _selectedImage,
+        educationalUseConsent: _educationalUseConsent,
+      );
+
+      if (!mounted) return;
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           backgroundColor: AppColors.illInk,
@@ -43,7 +79,28 @@ class _FutureProjectsScreenState extends State<FutureProjectsScreen> {
         ),
       );
       _commentController.clear();
-      setState(() => _selectedImage = null);
+      setState(() {
+        _selectedImage = null;
+        _educationalUseConsent = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: AppColors.wrongBorder,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          content: const Text(
+            'No se pudo enviar tu aporte, intentá más tarde',
+            style: TextStyle(color: AppColors.illPaper),
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
     }
   }
 
@@ -185,6 +242,7 @@ class _FutureProjectsScreenState extends State<FutureProjectsScreen> {
           TextFormField(
             controller: _commentController,
             maxLines: 4,
+            maxLength: 1000,
             cursorColor: AppColors.illInk,
             style: const TextStyle(color: AppColors.illInk),
             decoration: _fieldDecoration(),
@@ -245,7 +303,27 @@ class _FutureProjectsScreenState extends State<FutureProjectsScreen> {
               ],
             ),
           ],
-          const SizedBox(height: 22),
+          const SizedBox(height: 16),
+          CheckboxListTile(
+            value: _educationalUseConsent,
+            onChanged: _isSubmitting
+                ? null
+                : (value) =>
+                      setState(() => _educationalUseConsent = value ?? false),
+            controlAffinity: ListTileControlAffinity.leading,
+            contentPadding: EdgeInsets.zero,
+            activeColor: AppColors.illInk,
+            checkColor: AppColors.illPaper,
+            title: const Text(
+              'Acepto que este comentario y/o foto pueda utilizarse con fines educativos y de difusión del proyecto.',
+              style: TextStyle(
+                fontSize: 13,
+                height: 1.35,
+                color: AppColors.illInkSoft,
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
           FilledButton.icon(
             style: FilledButton.styleFrom(
               backgroundColor: AppColors.illInk,
@@ -255,10 +333,19 @@ class _FutureProjectsScreenState extends State<FutureProjectsScreen> {
                 borderRadius: BorderRadius.circular(18),
               ),
             ),
-            onPressed: _submit,
-            icon: const Icon(Icons.send_outlined),
-            label: const Text(
-              'Enviar',
+            onPressed: _isSubmitting ? null : _submit,
+            icon: _isSubmitting
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: AppColors.illPaper,
+                    ),
+                  )
+                : const Icon(Icons.send_outlined),
+            label: Text(
+              _isSubmitting ? 'Enviando...' : 'Enviar',
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
