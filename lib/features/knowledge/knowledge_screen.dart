@@ -19,6 +19,34 @@ class KnowledgeScreen extends StatelessWidget {
       'title': 'Comparación con fibras sintéticas',
       'summary': 'A diferencia de las fibras sintéticas, la lana es renovable, biodegradable y posee una mayor capacidad de regulación térmica.',
     },
+    {
+      'title': 'Resistencia al fuego y LOI',
+      'summary': 'La lana es autoextinguible por su alto Índice Límite de Oxígeno (\~25.2%) y su contenido de nitrógeno. A diferencia del acrílico, no se derrite ni gotea plástico caliente.',
+    },
+    {
+      'title': 'Repelencia superficial (Ácido 18-MEA)',
+      'summary': 'La epicutícula posee una capa microscópica de ácido 18-metileicosanoico que repele el agua líquida sin alterar su absorción interna de vapor.',
+    },
+    {
+      'title': 'Afieltrado y fricción direccional',
+      'summary': 'Las escamas de la cutícula se orientan hacia la punta. Al aplicar calor, humedad y jabón, se abren y traban entre sí de forma irreversible.',
+    },
+    {
+      'title': 'Biodegradabilidad y queratinasas',
+      'summary': 'En la tierra húmeda, bacterias y hongos secretan enzimas queratinasas que descomponen la lana en semanas o meses, nutriendo el suelo.',
+    },
+    {
+      'title': 'Rizo natural y córtex asimétrico',
+      'summary': 'El córtex de la lana posee ortocórtex y paracórtex que generan una ondulación helicoidal (crimp) responsable de atrapar el aire aislante.',
+    },
+    {
+      'title': 'Resistencia al pilling (bolitas)',
+      'summary': 'Las bolitas de pelusa en la lana se caen solas por su tenacidad a la tracción moderada, mientras que en las telas acrílicas quedan ancladas.',
+    },
+    {
+      'title': 'Calor de sorción',
+      'summary': 'Al absorber vapor de agua en ambientes fríos, la queratina libera calor en una reacción exotérmica que ayuda a mantener el abrigo corporal.',
+    },
   ];
 
   static const List<IconData> _articleIcons = [
