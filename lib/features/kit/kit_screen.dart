@@ -258,7 +258,7 @@ class _KitScreenState extends State<KitScreen> {
                   const SizedBox(height: 12),
                 ],
                 const SizedBox(height: 8),
-                _buildVideoButton(),
+                //_buildVideoButton(),
               ],
             ),
           ),
