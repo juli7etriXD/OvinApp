@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FAFAFA" />
+    <title>OvinApp · Descargá la app educativa de Proyecto Ovino</title>
+    <meta name="description"
+        content="Descubrí las propiedades de la lana ovina a través de experimentos, juegos y un microscopio virtual. Aplicación educativa gratuita para Android de Proyecto Ovino." />
+    <meta property="og:title" content="OvinApp · Proyecto Ovino" />
+    <meta property="og:description"
+        content="Descubrí las propiedades de la lana ovina a través de experimentos, juegos y un microscopio virtual. Gratis para Android." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/icon/app_icon.png" />
+
+    <link rel="icon" type="image/png" href="assets/icon/app_icon.png" />
+    <link rel="apple-touch-icon" href="assets/icon/app_icon.png" />
+
+    <style>
+        /* ==========================================================================
+       Variables de identidad visual · OvinApp
+       ========================================================================== */
+        :root {
+            --green: #6B8E23;
+            --green-dark: #4F6B1A;
+            --green-soft: #E6EDCF;
+            --sand: #D2B48C;
+
+            --bg: #FAFAFA;
+            --paper: #FFFBF2;
+            --beige: #F5F5DC;
+            --border: #E6DCC8;
+
+            --ink: #4A3B2E;
+            --ink-soft: #7A6A5A;
+            --ink-card-body: #5E4F41;
+
+            --warn-bg: #FFF1E0;
+            --warn-text: #8F4B2B;
+            --warn-accent: #C88A2D;
+
+            --card-cream: #F5EBD7;
+            --card-green: #E3EFD9;
+            --card-peach: #F6DFC8;
+            --card-lavender: #E6E0F2;
+
+            --radius-card: 24px;
+            --radius-md: 16px;
+            --radius-pill: 999px;
+
+            --font-serif: Georgia, "Times New Roman", serif;
+            --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+            --shadow-soft: 0 10px 30px -14px rgba(74, 59, 46, 0.14);
+            --shadow-btn: 0 10px 24px -8px rgba(79, 107, 26, 0.48);
+            --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* ==========================================================================
+       Base y accesibilidad
+       ========================================================================== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--ink);
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(ellipse 100% 420px at 50% -80px, rgba(245, 245, 220, 0.85) 0%, rgba(255, 251, 242, 0.55) 55%, rgba(250, 250, 250, 0) 100%);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        img,
+        svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--green);
+            outline-offset: 3px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: 16px;
+            top: -100px;
+            z-index: 100;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: var(--ink);
+            color: var(--paper);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: top var(--transition);
+        }
+
+        .skip-link:focus {
+            top: 16px;
+        }
+
+        /* ==========================================================================
+       Layout y tipografía editorial
+       ========================================================================== */
+        .container {
+            width: 100%;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 18px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin: 0;
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin: 0;
+            font-family: var(--font-serif);
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .section {
+            padding: 40px 0;
+        }
+
+        .section-head {
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            margin-top: 8px;
+            font-size: clamp(1.6rem, 5.2vw, 2.15rem);
+            line-height: 1.18;
+            letter-spacing: -0.015em;
+        }
+
+        .section-lead {
+            margin: 10px 0 0;
+            font-size: 0.98rem;
+            color: var(--ink-soft);
+            max-width: 60ch;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            max-width: 820px;
+            margin: 4px auto;
+            padding: 0 18px;
+            color: var(--sand);
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* ==========================================================================
+       1. Hero
+       ========================================================================== */
+        .hero {
+            padding: 20px 0 28px;
+        }
+
+        .hero-card {
+            position: relative;
+            overflow: hidden;
+            background: var(--paper);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: 28px 20px 24px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .hero-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--sand) 0%, var(--green) 50%, var(--sand) 100%);
+            opacity: 0.85;
+        }
+
+        .app-icon-frame {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 16px;
+            padding: 8px;
+            border-radius: 26px;
+            background: #FFFFFF;
+            border: 1.5px solid var(--border);
+            box-shadow:
+                0 10px 24px -12px rgba(74, 59, 46, 0.24),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform var(--transition);
+        }
+
+        .app-icon-frame:hover {
+            transform: translateY(-2px);
+        }
+
+        .app-icon-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 18px;
+        }
+
+        .app-icon-fallback {
+            display: none;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app-icon-frame.is-fallback .app-icon-img {
+            display: none;
+        }
+
+        .app-icon-frame.is-fallback .app-icon-fallback {
+            display: flex;
+        }
+
+        .hero-eyebrow {
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            background: var(--beige);
+            border: 1px solid var(--border);
+        }
+
+        .hero-title {
+            margin-top: 14px;
+            font-size: clamp(2.35rem, 8.5vw, 3.35rem);
+            line-height: 1.06;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subtitle {
+            margin: 14px auto 0;
+            max-width: 44ch;
+            font-size: clamp(1rem, 3.4vw, 1.12rem);
+            line-height: 1.55;
+            color: var(--ink-soft);
+        }
+
+        .hero-actions {
+            margin-top: 26px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            width: 100%;
+            max-width: 410px;
+            min-height: 56px;
+            padding: 15px 24px;
+            border: none;
+            border-radius: 18px;
+            background: var(--green);
+            color: #FFFFFF;
+            font-size: 1.02rem;
+            font-weight: 700;
+            line-height: 1.25;
+            text-align: center;
+            text-decoration: none;
+            text-shadow: 0 1px 1px rgba(42, 58, 12, 0.25);
+            box-shadow: var(--shadow-btn);
+            cursor: pointer;
+            transition:
+                background-color var(--transition),
+                transform var(--transition),
+                box-shadow var(--transition);
+        }
+
+        .btn-download:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 26px -8px rgba(79, 107, 26, 0.52);
+        }
+
+        .btn-download:active {
+            transform: translateY(0) scale(0.985);
+        }
+
+        .btn-download svg {
+            flex-shrink: 0;
+        }
+
+        .download-meta {
+            margin: 0;
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--ink-soft);
+        }
+
+        .download-toast {
+            display: none;
+            margin-top: 4px;
+            max-width: 440px;
+            padding: 11px 15px;
+            border-radius: 14px;
+            background: var(--green-soft);
+            border: 1px solid rgba(107, 142, 35, 0.35);
+            color: var(--green-dark);
+            font-size: 0.88rem;
+            line-height: 1.45;
+            text-align: left;
+        }
+
+        .download-toast.is-visible {
+            display: block;
+        }
+
+        .hero-guide-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 6px;
+            min-height: 44px;
+            padding: 8px 16px;
+            border-radius: var(--radius-pill);
+            color: var(--ink);
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition:
+                background-color var(--transition),
+                border-color var(--transition),
+                color var(--transition);
+        }
+
+        .hero-guide-link:hover {
+            background: var(--beige);
+            border-color: var(--border);
+            color: var(--green-dark);
+        }
+
+        .hero-guide-link span {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: var(--sand);
+        }
+
+        /* ==========================================================================
+       2. Guía de instalación y aviso Google Play Protect
+       ========================================================================== */
+        .notice-box {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 18px 18px 18px 18px;
+            margin-bottom: 24px;
+            background: var(--warn-bg);
+            color: var(--warn-text);
+            border: 1.5px solid var(--warn-accent);
+            border-radius: var(--radius-card);
+        }
+
+        .notice-icon {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            background: rgba(200, 138, 45, 0.16);
+            color: var(--warn-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+        }
+
+        .notice-content h3 {
+            font-family: var(--font-serif);
+            font-size: 1.08rem;
+            color: var(--warn-text);
+            line-height: 1.3;
+        }
+
+        .notice-content p {
+            margin: 6px 0 0;
+            font-size: 0.95rem;
+            line-height: 1.55;
+            color: var(--warn-text);
+        }
+
+        .steps-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .step-card {
+            background: var(--paper);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: 20px;
+            box-shadow: 0 6px 20px -14px rgba(74, 59, 46, 0.15);
+        }
+
+        .step-card.is-key-step {
+            border-color: var(--warn-accent);
+            background: linear-gradient(180deg, #FFFBF2 0%, #FFF9EE 100%);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .step-badge {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 14px;
+            background: var(--beige);
+            border: 1.5px solid var(--border);
+            color: var(--ink);
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-card.is-key-step .step-badge {
+            background: var(--warn-bg);
+            border-color: var(--warn-accent);
+            color: var(--warn-text);
+        }
+
+        .step-card.is-done-step .step-badge {
+            background: var(--green-soft);
+            border-color: rgba(107, 142, 35, 0.45);
+            color: var(--green-dark);
+        }
+
+        .step-heading-wrap {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .step-kicker {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            margin-bottom: 2px;
+        }
+
+        .step-card.is-key-step .step-kicker {
+            color: var(--warn-text);
+        }
+
+        .step-title {
+            font-size: clamp(1.15rem, 3.8vw, 1.32rem);
+            line-height: 1.25;
+        }
+
+        .step-body {
+            margin: 12px 0 0;
+            font-size: 0.96rem;
+            color: var(--ink);
+        }
+
+        .step-body strong {
+            color: var(--ink);
+        }
+
+        .step-body code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.9em;
+            padding: 1px 6px;
+            border-radius: 6px;
+            background: var(--beige);
+            border: 1px solid var(--border);
+            color: var(--ink);
+        }
+
+        .substeps {
+            margin: 12px 0 0;
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.96rem;
+        }
+
+        .substeps li::marker {
+            font-weight: 700;
+            color: var(--green-dark);
+        }
+
+        .inline-key {
+            display: inline-block;
+            padding: 1px 8px;
+            border-radius: 8px;
+            background: var(--beige);
+            border: 1px solid var(--border);
+            font-weight: 700;
+            font-size: 0.92em;
+            color: var(--ink);
+        }
+
+        /* ==========================================================================
+       Mockup visual interactivo · Cartel de Google Play Protect
+       ========================================================================== */
+        .protect-demo {
+            margin-top: 20px;
+            padding: 18px 14px 16px;
+            border-radius: 20px;
+            background: #F4EFE4;
+            border: 1px solid var(--border);
+        }
+
+        .protect-demo-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .protect-demo-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+
+        .protect-demo-hint {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--green-dark);
+            background: var(--green-soft);
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+        }
+
+        .mockup-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+        }
+
+        .mockup-stage {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .mockup-stage-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .mockup-stage-num {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--green-dark);
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .mockup-connector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            align-self: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--paper);
+            border: 1.5px solid var(--border);
+            color: var(--green-dark);
+            flex-shrink: 0;
+            transition: transform var(--transition), background-color var(--transition);
+        }
+
+        .mockup-connector svg {
+            transition: transform var(--transition);
+        }
+
+        /* Tarjeta simulada del diálogo de Android */
+        .android-dialog {
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #FFFFFF;
+            border-radius: 20px;
+            border: 1.5px solid #DFE3E8;
+            padding: 18px 16px 16px;
+            box-shadow: 0 12px 26px -14px rgba(32, 33, 36, 0.25);
+            color: #202124;
+            font-family: var(--font-sans);
+            transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+        }
+
+        .android-dialog.is-emphasized {
+            border-color: var(--green);
+            box-shadow:
+                0 0 0 3px rgba(107, 142, 35, 0.22),
+                0 14px 28px -12px rgba(79, 107, 26, 0.28);
+        }
+
+        .pp-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            margin-bottom: 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #5F6368;
+        }
+
+        .pp-title {
+            margin: 0;
+            text-align: center;
+            font-family: var(--font-sans);
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #202124;
+            line-height: 1.3;
+        }
+
+        .pp-desc {
+            margin: 7px 0 0;
+            text-align: center;
+            font-size: 0.8rem;
+            line-height: 1.45;
+            color: #5F6368;
+        }
+
+        .pp-ok-btn {
+            margin: 14px auto 12px;
+            padding: 8px 22px;
+            border-radius: var(--radius-pill);
+            background: #E8F0FE;
+            color: #4A6898;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            width: fit-content;
+            opacity: 0.78;
+            user-select: none;
+        }
+
+        .pp-divider {
+            height: 1px;
+            background: #ECEFF1;
+            margin: 4px 0 10px;
+        }
+
+        .pp-details-opened {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #5F6368;
+            margin-bottom: 8px;
+        }
+
+        .pp-expanded-note {
+            margin: 0 0 10px;
+            text-align: center;
+            font-size: 0.76rem;
+            line-height: 1.4;
+            color: #5F6368;
+        }
+
+        /* Botón interactivo resaltado dentro del mockup */
+        .pp-target-wrap {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            margin-top: auto;
+        }
+
+        .pp-target-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 14px;
+            border-radius: 13px;
+            border: 2px solid var(--green);
+            background: #EFF6E3;
+            color: var(--green-dark);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 0 0 rgba(107, 142, 35, 0.35);
+            animation: targetPulse 2.4s ease-out infinite;
+            transition: background-color var(--transition), transform var(--transition);
+        }
+
+        .pp-target-btn:hover {
+            background: #E3EFD9;
+            transform: translateY(-1px);
+        }
+
+        .pp-target-btn:active {
+            transform: scale(0.98);
+        }
+
+        .pp-target-btn.is-confirmed {
+            background: var(--green-dark);
+            border-color: var(--green-dark);
+            color: #FFFFFF;
+            animation: none;
+        }
+
+        .pp-callout {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: var(--radius-pill);
+            background: var(--green-dark);
+            color: #FFFFFF;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        .pp-alt-note {
+            margin: 8px 0 0;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--ink-soft);
+            font-style: italic;
+        }
+
+        .demo-feedback {
+            margin: 14px 0 0;
+            padding: 11px 14px;
+            border-radius: 14px;
+            background: var(--paper);
+            border: 1px solid var(--border);
+            font-size: 0.86rem;
+            line-height: 1.45;
+            color: var(--ink-soft);
+            transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+        }
+
+        .demo-feedback.is-success {
+            background: var(--green-soft);
+            border-color: rgba(107, 142, 35, 0.45);
+            color: var(--green-dark);
+            font-weight: 600;
+        }
+
+        @keyframes targetPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(107, 142, 35, 0.38);
+            }
+
+            70% {
+                box-shadow: 0 0 0 9px rgba(107, 142, 35, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(107, 142, 35, 0);
+            }
+        }
+
+        /* Recordatorio de descarga al final de los pasos */
+        .guide-cta {
+            margin-top: 20px;
+            padding: 18px 20px;
+            border-radius: var(--radius-card);
+            background: var(--beige);
+            border: 1.5px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+        }
+
+        .guide-cta-row {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .guide-cta p {
+            margin: 0;
+            font-size: 0.94rem;
+            color: var(--ink);
+        }
+
+        .guide-cta .download-toast {
+            width: 100%;
+            max-width: none;
+            margin-top: 0;
+        }
+
+        .btn-download--compact {
+            min-height: 52px;
+            padding: 13px 22px;
+            font-size: 0.96rem;
+            max-width: 340px;
+        }
+
+        /* ==========================================================================
+       3. ¿Qué vas a encontrar en la app? (4 tarjetas pastel)
+       ========================================================================== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .feature-card {
+            display: flex;
+            flex-direction: column;
+            border-radius: var(--radius-card);
+            padding: 22px 22px 24px;
+            border: 1.5px solid rgba(74, 59, 46, 0.09);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px -18px rgba(74, 59, 46, 0.25);
+        }
+
+        .feature-card--cream {
+            background-color: var(--card-cream);
+        }
+
+        .feature-card--green {
+            background-color: var(--card-green);
+        }
+
+        .feature-card--peach {
+            background-color: var(--card-peach);
+        }
+
+        .feature-card--lavender {
+            background-color: var(--card-lavender);
+        }
+
+        .feature-meta {
+            display: flex;
+            align-items: baseline;
+            gap: 7px;
+            margin-bottom: 12px;
+        }
+
+        .feature-num {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ink-soft);
+        }
+
+        .feature-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+
+        .feature-illustration {
+            height: 112px;
+            width: 100%;
+            margin: 4px 0 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-illustration svg {
+            width: 100%;
+            height: 100%;
+            max-width: 200px;
+        }
+
+        .feature-title {
+            font-size: clamp(1.38rem, 4.2vw, 1.58rem);
+            line-height: 1.2;
+            color: var(--ink);
+        }
+
+        .feature-desc {
+            margin: 8px 0 0;
+            font-size: 0.96rem;
+            line-height: 1.5;
+            color: var(--ink-card-body);
+        }
+
+        /* ==========================================================================
+       4. Footer
+       ========================================================================== */
+        .site-footer {
+            margin-top: 24px;
+            padding: 36px 0 44px;
+            background: var(--paper);
+            border-top: 1.5px solid var(--border);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 18px;
+        }
+
+        .footer-heading {
+            font-size: 1.32rem;
+            margin-top: 6px;
+        }
+
+        .social-chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .social-chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 46px;
+            padding: 10px 18px;
+            border-radius: var(--radius-pill);
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            color: var(--ink);
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition:
+                background-color var(--transition),
+                border-color var(--transition),
+                color var(--transition),
+                transform var(--transition);
+        }
+
+        .social-chip:hover {
+            background: var(--beige);
+            border-color: var(--sand);
+            color: var(--green-dark);
+            transform: translateY(-2px);
+        }
+
+        .social-chip svg {
+            flex-shrink: 0;
+            color: var(--green);
+        }
+
+        .footer-credit {
+            margin: 6px 0 0;
+            padding-top: 18px;
+            width: 100%;
+            border-top: 1px solid var(--border);
+            font-size: 0.88rem;
+            color: var(--ink-soft);
+        }
+
+        .footer-credit strong {
+            font-family: var(--font-serif);
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        /* ==========================================================================
+       Animación suave de entrada (progresiva con JS)
+       ========================================================================== */
+        .js-animate .reveal {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 460ms ease, transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .js-animate .reveal.is-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+       Responsive · Tablet y escritorio
+       ========================================================================== */
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 28px;
+            }
+
+            .hero {
+                padding: 44px 0 36px;
+            }
+
+            .hero-card {
+                padding: 46px 40px 38px;
+            }
+
+            .app-icon-frame {
+                width: 120px;
+                height: 120px;
+            }
+
+            .section {
+                padding: 48px 0;
+            }
+
+            .step-card {
+                padding: 24px 26px;
+            }
+
+            .protect-demo {
+                padding: 20px;
+            }
+
+            .mockup-grid {
+                flex-direction: row;
+                align-items: stretch;
+                gap: 14px;
+            }
+
+            .mockup-connector {
+                margin-top: 30px;
+            }
+
+            .mockup-connector svg {
+                transform: rotate(-90deg);
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 18px;
+            }
+
+            .guide-cta {
+                padding: 20px 24px;
+            }
+
+            .guide-cta-row {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+
+            .btn-download--compact {
+                width: auto;
+                flex-shrink: 0;
+            }
+        }
+
+        /* Respetar preferencia de movimiento reducido */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .js-animate .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#contenido-principal">Ir al contenido principal</a>
+
+    <!-- ========================================================================
+       1. HERO
+       ======================================================================== -->
+    <header class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-card">
+                <div class="app-icon-frame" id="app-icon-frame">
+                    <img class="app-icon-img" id="app-icon-img" src="assets/icon/app_icon.png"
+                        alt="Ícono de OvinApp · Proyecto Ovino" width="92" height="92" decoding="async" />
+                    <!-- Fallback editorial si no carga el PNG -->
+                    <div class="app-icon-fallback" aria-hidden="true">
+                        <svg viewBox="0 0 88 88" width="84" height="84" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="44" cy="44" r="39" fill="#FFFBF2" stroke="#4A3B2E" stroke-width="2.4" />
+                            <circle cx="44" cy="44" r="32" stroke="#D2B48C" stroke-width="1.4" stroke-dasharray="3 3" />
+                            <!-- Silueta amigable de ovejita -->
+                            <path d="M27 42c-5 0-8 2-8 4.5S22 50 27 49M61 42c5 0 8 2 8 4.5S66 50 61 49" stroke="#4A3B2E"
+                                stroke-width="2.4" stroke-linecap="round" />
+                            <path
+                                d="M32 33c0-5 5-8 12-8s12 3 12 8c4 1 6 5 5 10 1 4-1 9-5 11-2 5-6 8-12 8s-10-3-12-8c-4-2-6-7-5-11-1-5 1-9 5-10Z"
+                                fill="#F5EBD7" stroke="#4A3B2E" stroke-width="2.4" stroke-linejoin="round" />
+                            <circle cx="38" cy="44" r="2.2" fill="#4A3B2E" />
+                            <circle cx="50" cy="44" r="2.2" fill="#4A3B2E" />
+                            <path d="M41 51c1.5 1.8 4.5 1.8 6 0" stroke="#4A3B2E" stroke-width="2.2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </div>
+                </div>
+
+                <p class="eyebrow hero-eyebrow">PROYECTO OVINO · APP EDUCATIVA</p>
+                <h1 class="hero-title">OvinApp</h1>
+                <p class="hero-subtitle">
+                    Descubrí las propiedades de la lana ovina a través de experimentos, juegos y un microscopio virtual.
+                </p>
+
+                <div class="hero-actions">
+                    <!-- Reemplazá [URL_DE_DESCARGA_DEL_APK] con el enlace real al archivo .apk -->
+                    <a id="download-btn" class="btn-download"
+                        href="https://github.com/juli7etriXD/OvinApp/releases/latest/download/ovinapp.apk" download>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 4v11m0 0-4.2-4.2M12 15l4.2-4.2M5 19h14" stroke="currentColor"
+                                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>Descargar OvinApp para Android (.apk)</span>
+                    </a>
+
+                    <p class="download-meta">Versión 1.0.0 · Gratis · Solo Android</p>
+
+                    <div class="download-toast" id="download-toast" role="status" aria-live="polite"></div>
+
+                    <a class="hero-guide-link" href="#como-instalar">
+                        <span>¿Primera vez instalando un APK? Mirá cómo hacerlo en 4 pasos</span>
+                        <span aria-hidden="true" style="text-decoration: none;">↓</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="contenido-principal">
+        <!-- ======================================================================
+         2. GUÍA DE INSTALACIÓN Y GOOGLE PLAY PROTECT
+         ====================================================================== -->
+        <section class="section" id="como-instalar" aria-labelledby="titulo-instalacion">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">GUÍA PASO A PASO · ANDROID</p>
+                    <h2 class="section-title" id="titulo-instalacion">Cómo instalar OvinApp en 4 pasos</h2>
+                    <p class="section-lead">
+                        Te acompañamos en cada pantalla para que puedas abrirla en menos de un minuto.
+                    </p>
+                </div>
+
+                <!-- Recuadro tranquilizador sobre Google Play Protect -->
+                <aside class="notice-box reveal" aria-label="Aviso importante sobre Google Play Protect">
+                    <div class="notice-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 3 5 6v6c0 4.6 3 8.4 7 9.8 4-1.4 7-5.2 7-9.8V6l-7-3Z" stroke="currentColor"
+                                stroke-width="2" stroke-linejoin="round" />
+                            <path d="m9.2 12.2 1.9 1.9 3.8-4" stroke="currentColor" stroke-width="2.1"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="notice-content">
+                        <h3>¿Por qué aparece un aviso de Google Play Protect?</h3>
+                        <p>
+                            Como OvinApp es una app educativa distribuida de forma directa y todavía no está publicada
+                            en Google Play Store, Android muestra una advertencia preventiva de seguridad. Es
+                            completamente normal y seguro instalarla.
+                        </p>
+                    </div>
+                </aside>
+
+                <!-- Pasos numerados -->
+                <ol class="steps-list">
+                    <!-- Paso 1 -->
+                    <li class="step-card reveal">
+                        <div class="step-header">
+                            <div class="step-badge" aria-hidden="true">1</div>
+                            <div class="step-heading-wrap">
+                                <span class="step-kicker">PASO 1</span>
+                                <h3 class="step-title">Descargá el archivo</h3>
+                            </div>
+                        </div>
+                        <p class="step-body">
+                            Tocá el botón <strong>"Descargar OvinApp"</strong> y, cuando termine, abrí el archivo
+                            <code>.apk</code> desde la barra de notificaciones o tu carpeta de
+                            <strong>Descargas</strong>.
+                        </p>
+                    </li>
+
+                    <!-- Paso 2 -->
+                    <li class="step-card reveal">
+                        <div class="step-header">
+                            <div class="step-badge" aria-hidden="true">2</div>
+                            <div class="step-heading-wrap">
+                                <span class="step-kicker">PASO 2</span>
+                                <h3 class="step-title">Permití instalar desde tu navegador (si aparece)</h3>
+                            </div>
+                        </div>
+                        <p class="step-body">
+                            Si Android te pide permiso para instalar aplicaciones desconocidas desde Chrome/tu
+                            navegador, tocá en <span class="inline-key">Configuración</span>, activá la opción <span
+                                class="inline-key">Permitir desde esta fuente</span> y volvé atrás.
+                        </p>
+                    </li>
+
+                    <!-- Paso 3 (Clave + Mockup visual interactivo) -->
+                    <li class="step-card is-key-step reveal" id="paso-play-protect">
+                        <div class="step-header">
+                            <div class="step-badge" aria-hidden="true">3</div>
+                            <div class="step-heading-wrap">
+                                <span class="step-kicker">PASO 3 · MUY IMPORTANTE</span>
+                                <h3 class="step-title">Cartel de Google Play Protect</h3>
+                            </div>
+                        </div>
+                        <p class="step-body">
+                            Cuando aparezca el aviso de Google Play Protect advirtiendo sobre la aplicación:
+                        </p>
+                        <ol class="substeps">
+                            <li>
+                                Tocá en <strong>"Más detalles"</strong> (aparece debajo del mensaje principal).
+                            </li>
+                            <li>
+                                Luego tocá en <strong>"Instalar sin analizar"</strong> (en algunos teléfonos puede
+                                figurar como <em>"Instalar de todas formas"</em>).
+                            </li>
+                        </ol>
+
+                        <!-- Maqueta visual comparativa e interactiva -->
+                        <div class="protect-demo"
+                            aria-label="Ejemplo visual del cartel de Google Play Protect en dos pantallas">
+                            <div class="protect-demo-header">
+                                <span class="protect-demo-label">ASÍ SE VE EN TU CELULAR</span>
+                                <span class="protect-demo-hint">Podés tocar los botones verdes</span>
+                            </div>
+
+                            <div class="mockup-grid">
+                                <!-- Tarjeta 1: Pantalla inicial -->
+                                <div class="mockup-stage">
+                                    <div class="mockup-stage-tag">
+                                        <span class="mockup-stage-num" aria-hidden="true">1</span>
+                                        <span>Primero tocá «Más detalles»</span>
+                                    </div>
+
+                                    <div class="android-dialog" id="mockup-screen-1">
+                                        <div class="pp-brand" aria-hidden="true">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                                <path
+                                                    d="M12 2.5 4.5 5.8v5.9c0 4.8 3.2 8.9 7.5 10.3 4.3-1.4 7.5-5.5 7.5-10.3V5.8L12 2.5Z"
+                                                    fill="#FCE8E6" stroke="#C5221F" stroke-width="1.8"
+                                                    stroke-linejoin="round" />
+                                                <path d="M12 8.2v4.6" stroke="#C5221F" stroke-width="2"
+                                                    stroke-linecap="round" />
+                                                <circle cx="12" cy="15.7" r="1.15" fill="#C5221F" />
+                                            </svg>
+                                            <span>Google Play Protect</span>
+                                        </div>
+
+                                        <p class="pp-title">App no segura bloqueada</p>
+                                        <p class="pp-desc">
+                                            Play Protect no reconoce al desarrollador de esta app.
+                                        </p>
+
+                                        <div class="pp-ok-btn" aria-hidden="true">Entendido</div>
+                                        <div class="pp-divider" aria-hidden="true"></div>
+
+                                        <div class="pp-target-wrap">
+                                            <span class="pp-callout">① Tocá acá primero</span>
+                                            <button type="button" class="pp-target-btn" id="demo-btn-details"
+                                                aria-describedby="demo-feedback">
+                                                <span>Más detalles</span>
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                    aria-hidden="true">
+                                                    <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.4"
+                                                        stroke-linecap="round" stroke-linejoin="round" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Conector visual -->
+                                <div class="mockup-connector" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 5v14m0 0-5-5m5 5 5-5" stroke="currentColor" stroke-width="2.3"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+
+                                <!-- Tarjeta 2: Al desplegar detalles -->
+                                <div class="mockup-stage">
+                                    <div class="mockup-stage-tag">
+                                        <span class="mockup-stage-num" aria-hidden="true">2</span>
+                                        <span>Luego tocá «Instalar sin analizar»</span>
+                                    </div>
+
+                                    <div class="android-dialog" id="mockup-screen-2">
+                                        <div class="pp-brand" aria-hidden="true">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                                <path
+                                                    d="M12 2.5 4.5 5.8v5.9c0 4.8 3.2 8.9 7.5 10.3 4.3-1.4 7.5-5.5 7.5-10.3V5.8L12 2.5Z"
+                                                    fill="#FCE8E6" stroke="#C5221F" stroke-width="1.8"
+                                                    stroke-linejoin="round" />
+                                                <path d="M12 8.2v4.6" stroke="#C5221F" stroke-width="2"
+                                                    stroke-linecap="round" />
+                                                <circle cx="12" cy="15.7" r="1.15" fill="#C5221F" />
+                                            </svg>
+                                            <span>Google Play Protect</span>
+                                        </div>
+
+                                        <p class="pp-title">App no segura bloqueada</p>
+                                        <div class="pp-divider" aria-hidden="true" style="margin-top: 10px;"></div>
+
+                                        <div class="pp-details-opened" aria-hidden="true">
+                                            <span>Más detalles</span>
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                                <path d="m18 15-6-6-6 6" stroke="currentColor" stroke-width="2.2"
+                                                    stroke-linecap="round" stroke-linejoin="round" />
+                                            </svg>
+                                        </div>
+
+                                        <p class="pp-expanded-note">
+                                            Si conocés el origen de esta app, podés continuar la instalación.
+                                        </p>
+
+                                        <div class="pp-target-wrap">
+                                            <span class="pp-callout">② Tocá acá para instalar</span>
+                                            <button type="button" class="pp-target-btn" id="demo-btn-install"
+                                                aria-describedby="demo-feedback">
+                                                <span>Instalar sin analizar</span>
+                                            </button>
+                                        </div>
+
+                                        <p class="pp-alt-note">
+                                            (o «Instalar de todas formas»)
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="demo-feedback" id="demo-feedback" role="status" aria-live="polite">
+                                Probá tocando <strong>«Más detalles»</strong> y luego <strong>«Instalar sin
+                                    analizar»</strong> para practicar antes de instalar.
+                            </p>
+                        </div>
+                    </li>
+
+                    <!-- Paso 4 -->
+                    <li class="step-card is-done-step reveal">
+                        <div class="step-header">
+                            <div class="step-badge" aria-hidden="true">4</div>
+                            <div class="step-heading-wrap">
+                                <span class="step-kicker">PASO 4</span>
+                                <h3 class="step-title">¡Listo!</h3>
+                            </div>
+                        </div>
+                        <p class="step-body">
+                            Esperá unos segundos a que finalice la instalación y abrí <strong>OvinApp</strong> desde tu
+                            pantalla de inicio.
+                        </p>
+                    </li>
+                </ol>
+
+                <!-- Botón cómodo al terminar la lectura de los pasos -->
+                <div class="guide-cta reveal">
+                    <div class="guide-cta-row">
+                        <p><strong>¿Ya viste los 4 pasos?</strong> Descargá OvinApp y empezá a explorar.</p>
+                        <a id="download-btn-secondary" class="btn-download btn-download--compact" href="#inicio"
+                            download>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 4v11m0 0-4.2-4.2M12 15l4.2-4.2M5 19h14" stroke="currentColor"
+                                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <span>Descargar OvinApp (.apk)</span>
+                        </a>
+                    </div>
+                    <div class="download-toast" id="download-toast-secondary" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider" aria-hidden="true">
+            <svg width="22" height="14" viewBox="0 0 24 14" fill="none">
+                <path d="M2 7c2.5-4.5 6.5-4.5 10 0s7.5 4.5 10 0" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" />
+            </svg>
+        </div>
+
+        <!-- ======================================================================
+         3. ¿QUÉ VAS A ENCONTRAR EN LA APP? (GRILLA DE 4 TARJETAS)
+         ====================================================================== -->
+        <section class="section" id="contenido-app" aria-labelledby="titulo-contenido">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">RECORRIDO POR OVINAPP</p>
+                    <h2 class="section-title" id="titulo-contenido">¿Qué vas a encontrar en la app?</h2>
+                    <p class="section-lead">
+                        Cuatro espacios pensados para experimentar, jugar y descubrir el mundo de la lana ovina.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+                    <!-- Tarjeta 01 · Crema -->
+                    <article class="feature-card feature-card--cream reveal">
+                        <div class="feature-meta">
+                            <span class="feature-num">01</span>
+                            <span class="feature-label">· MANOS A LA LANA</span>
+                        </div>
+
+                        <div class="feature-illustration" aria-hidden="true">
+                            <svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M55 62 L38 42 L72 42 L78 62 Z" fill="#D9B38C" stroke="#4A3B2E" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M145 62 L162 42 L128 42 L122 62 Z" fill="#D9B38C" stroke="#4A3B2E"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <rect x="84" y="12" width="8" height="14" rx="2" fill="#E3A5A0" stroke="#4A3B2E"
+                                    stroke-width="2" />
+                                <rect x="78" y="26" width="20" height="38" rx="5" fill="#A9C7DB" stroke="#4A3B2E"
+                                    stroke-width="2" />
+                                <line x1="78" y1="40" x2="98" y2="40" stroke="#4A3B2E" stroke-width="1.5" />
+                                <rect x="102" y="18" width="26" height="46" rx="3" fill="#FFFBF2" stroke="#4A3B2E"
+                                    stroke-width="2" />
+                                <line x1="107" y1="28" x2="123" y2="28" stroke="#4A3B2E" stroke-width="1.3"
+                                    stroke-linecap="round" />
+                                <line x1="107" y1="36" x2="123" y2="36" stroke="#4A3B2E" stroke-width="1.3"
+                                    stroke-linecap="round" />
+                                <line x1="107" y1="44" x2="123" y2="44" stroke="#4A3B2E" stroke-width="1.3"
+                                    stroke-linecap="round" />
+                                <line x1="107" y1="52" x2="123" y2="52" stroke="#4A3B2E" stroke-width="1.3"
+                                    stroke-linecap="round" />
+                                <circle cx="147" cy="44" r="15" fill="#E3A5A0" stroke="#4A3B2E" stroke-width="2" />
+                                <path d="M135 38 Q147 32 159 40 M133 46 Q147 40 161 48 M137 54 Q148 48 158 54"
+                                    stroke="#4A3B2E" stroke-width="1.4" stroke-linecap="round" />
+                                <rect x="50" y="62" width="100" height="46" rx="4" fill="#D9B38C" stroke="#4A3B2E"
+                                    stroke-width="2" />
+                                <line x1="88" y1="80" x2="112" y2="80" stroke="#4A3B2E" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+
+                        <h3 class="feature-title">Armá tu Ovikit</h3>
+                        <p class="feature-desc">
+                            Un pequeño laboratorio con lo que tenés en casa.
+                        </p>
+                    </article>
+
+                    <!-- Tarjeta 02 · Verde pastel -->
+                    <article class="feature-card feature-card--green reveal">
+                        <div class="feature-meta">
+                            <span class="feature-num">02</span>
+                            <span class="feature-label">· CURIOSIDAD EN ACCIÓN</span>
+                        </div>
+
+                        <div class="feature-illustration" aria-hidden="true">
+                            <svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="66" y1="78" x2="66" y2="50" stroke="#4A3B2E" stroke-width="4"
+                                    stroke-linecap="round" />
+                                <circle cx="66" cy="42" r="10" fill="#E3A5A0" stroke="#4A3B2E" stroke-width="2" />
+                                <rect x="28" y="78" width="76" height="26" rx="9" fill="#9DBB84" stroke="#4A3B2E"
+                                    stroke-width="2" />
+                                <circle cx="46" cy="91" r="4" fill="#F2D58A" stroke="#4A3B2E" stroke-width="2" />
+                                <circle cx="88" cy="91" r="4" fill="#F2D58A" stroke="#4A3B2E" stroke-width="2" />
+                                <rect x="116" y="100" width="56" height="8" rx="3" fill="#D9B38C" stroke="#4A3B2E"
+                                    stroke-width="2" />
+                                <path d="M160 100 Q184 76 154 50" stroke="#4A3B2E" stroke-width="4"
+                                    stroke-linecap="round" />
+                                <line x1="124" y1="88" x2="152" y2="88" stroke="#4A3B2E" stroke-width="2"
+                                    stroke-linecap="round" />
+                                <g transform="translate(138 54) rotate(-25.8)">
+                                    <rect x="-5" y="-44" width="10" height="8" rx="2" fill="#E3A5A0" stroke="#4A3B2E"
+                                        stroke-width="2" />
+                                    <rect x="-8" y="-36" width="16" height="44" rx="3" fill="#A9C7DB" stroke="#4A3B2E"
+                                        stroke-width="2" />
+                                </g>
+                                <path d="M104 16v12M98 22h12 M178 19v10M173 24h10 M112 58v8M108 62h8" stroke="#4A3B2E"
+                                    stroke-width="1.8" stroke-linecap="round" />
+                            </svg>
+                        </div>
+
+                        <h3 class="feature-title">Aprendé jugando</h3>
+                        <p class="feature-desc">
+                            Trivias, desafíos y nuestro microscopio virtual.
+                        </p>
+                    </article>
+
+                    <!-- Tarjeta 03 · Durazno / arena -->
+                    <article class="feature-card feature-card--peach reveal">
+                        <div class="feature-meta">
+                            <span class="feature-num">03</span>
+                            <span class="feature-label">· UN MUNDO DE FIBRAS</span>
+                        </div>
+
+                        <div class="feature-illustration" aria-hidden="true">
+                            <svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M100 104 Q70 94 28 100 L28 54 Q70 46 100 58 Z" fill="#FFFBF2" stroke="#4A3B2E"
+                                    stroke-width="2" stroke-linejoin="round" />
+                                <path d="M100 104 Q130 94 172 100 L172 54 Q130 46 100 58 Z" fill="#FFFBF2"
+                                    stroke="#4A3B2E" stroke-width="2" stroke-linejoin="round" />
+                                <line x1="40" y1="66" x2="84" y2="69" stroke="#4A3B2E" stroke-width="1.3"
+                                    stroke-linecap="round" />
+                                <line x1="116" y1="69" x2="160" y2="66" stroke="#4A3B2E" stroke-width="1.3"
+                                    stroke-linecap="round" />
+                                <line x1="40" y1="74" x2="84" y2="77" stroke="#4A3B2E" stroke-width="1.3"
+                                    stroke-linecap="round" />
+                                <line x1="116" y1="77" x2="160" y2="74" stroke="#4A3B2E" stroke-width="1.3"
+                                    stroke-linecap="round" />
+                                <line x1="40" y1="82" x2="84" y2="85" stroke="#4A3B2E" stroke-width="1.3"
+                                    stroke-linecap="round" />
+                                <line x1="116" y1="85" x2="160" y2="82" stroke="#4A3B2E" stroke-width="1.3"
+                                    stroke-linecap="round" />
+                                <path d="M100 58 Q97 40 100 22" stroke="#4A3B2E" stroke-width="2.5"
+                                    stroke-linecap="round" />
+                                <path d="M100 36 Q106 8 138 12 Q134 40 100 36 Z" fill="#9DBB84" stroke="#4A3B2E"
+                                    stroke-width="2" stroke-linejoin="round" />
+                                <path d="M99 46 Q88 28 66 32 Q74 50 99 46 Z" fill="#9DBB84" stroke="#4A3B2E"
+                                    stroke-width="2" stroke-linejoin="round" />
+                                <line x1="104" y1="33" x2="130" y2="17" stroke="#4A3B2E" stroke-width="1.2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+
+                        <h3 class="feature-title">Explorá la lana</h3>
+                        <p class="feature-desc">
+                            Conocé sus propiedades y su conexión con el planeta.
+                        </p>
+                    </article>
+
+                    <!-- Tarjeta 04 · Lavanda -->
+                    <article class="feature-card feature-card--lavender reveal">
+                        <div class="feature-meta">
+                            <span class="feature-num">04</span>
+                            <span class="feature-label">· SIGAMOS CRECIENDO</span>
+                        </div>
+
+                        <div class="feature-illustration" aria-hidden="true">
+                            <svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="50" y1="104" x2="150" y2="104" stroke="#4A3B2E" stroke-width="2"
+                                    stroke-linecap="round" />
+                                <path d="M100 104 Q98 90 100 78" stroke="#4A3B2E" stroke-width="2.5"
+                                    stroke-linecap="round" />
+                                <path d="M100 90 Q84 70 66 76 Q76 94 100 90 Z" fill="#9DBB84" stroke="#4A3B2E"
+                                    stroke-width="2" stroke-linejoin="round" />
+                                <path d="M100 84 Q116 62 136 68 Q126 90 100 84 Z" fill="#9DBB84" stroke="#4A3B2E"
+                                    stroke-width="2" stroke-linejoin="round" />
+                                <rect x="90" y="2" width="20" height="8" rx="2" fill="#E3A5A0" stroke="#4A3B2E"
+                                    stroke-width="2" />
+                                <path d="M90 10 L110 10 L110 42 L90 42 Z" fill="#F2D58A" stroke="#4A3B2E"
+                                    stroke-width="2" stroke-linejoin="round" />
+                                <path d="M90 42 L110 42 L100 64 Z" fill="#D9B38C" stroke="#4A3B2E" stroke-width="2"
+                                    stroke-linejoin="round" />
+                                <path d="M96 56 L104 56 L100 64 Z" fill="#4A3B2E" />
+                                <path d="M60 25v10M55 30h10 M146 34v12M140 40h12" stroke="#4A3B2E" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+
+                        <h3 class="feature-title">Lo que viene</h3>
+                        <p class="feature-desc">
+                            Las buenas ideas crecen en comunidad.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================================================
+       4. FOOTER CON REDES DEL PROYECTO
+       ======================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div>
+                    <p class="eyebrow">CONOCÉ MÁS SOBRE EL PROYECTO</p>
+                    <h2 class="footer-heading">Encontranos en nuestras redes</h2>
+                </div>
+
+                <nav class="social-chips" aria-label="Redes y sitio web de Proyecto Ovino">
+                    <a class="social-chip" href="https://www.instagram.com/ovinosfcv/" target="_blank"
+                        rel="noopener noreferrer">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2" />
+                            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
+                            <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" />
+                        </svg>
+                        <span>Instagram</span>
+                    </a>
+
+                    <a class="social-chip" href="https://www.youtube.com/@ProyectoOvino" target="_blank"
+                        rel="noopener noreferrer">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="2.5" y="5" width="19" height="14" rx="4" stroke="currentColor" stroke-width="2" />
+                            <path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor" />
+                        </svg>
+                        <span>YouTube</span>
+                    </a>
+
+                    <a class="social-chip"
+                        href="https://sites.google.com/vet.unicen.edu.ar/espacio-de-formacin-integral-p?usp=sharing&pli=1&authuser=0"
+                        target="_blank" rel="noopener noreferrer">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+                            <path d="M3.5 12h17M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"
+                                stroke="currentColor" stroke-width="1.8" />
+                        </svg>
+                        <span>Sitio web</span>
+                    </a>
+                </nav>
+
+                <p class="footer-credit">
+                    <strong>OvinApp</strong> · Proyecto Ovino
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Fallback elegante para el ícono de la app si no carga la imagen
+            var iconFrame = document.getElementById('app-icon-frame');
+            var iconImg = document.getElementById('app-icon-img');
+
+            function showIconFallback() {
+                if (iconFrame) {
+                    iconFrame.classList.add('is-fallback');
+                }
+            }
+
+            if (iconImg) {
+                iconImg.addEventListener('error', showIconFallback);
+                if (iconImg.complete && iconImg.naturalWidth === 0) {
+                    showIconFallback();
+                }
+            }
+
+            // 2. Sincronizar el botón de descarga secundario con el principal
+            //    (al reemplazar [URL_DE_DESCARGA_DEL_APK] en #download-btn se actualizan ambos)
+            var primaryBtn = document.getElementById('download-btn');
+            var secondaryBtn = document.getElementById('download-btn-secondary');
+            var primaryToast = document.getElementById('download-toast');
+            var secondaryToast = document.getElementById('download-toast-secondary');
+
+            if (primaryBtn && secondaryBtn) {
+                var apkHref = primaryBtn.getAttribute('href');
+                if (apkHref) {
+                    secondaryBtn.setAttribute('href', apkHref);
+                }
+            }
+
+            function showDownloadFeedback(targetToast, isPlaceholder) {
+                if (!targetToast) {
+                    return;
+                }
+                targetToast.textContent = isPlaceholder
+                    ? 'Enlace de descarga pendiente: reemplazá [URL_DE_DESCARGA_DEL_APK] por la URL del archivo .apk antes de publicar.'
+                    : '¡Descarga iniciada! Cuando termine, abrí el archivo .apk y seguí los 4 pasos de la guía si Android te muestra un aviso.';
+                targetToast.classList.add('is-visible');
+            }
+
+            function createDownloadHandler(targetToast) {
+                return function (event) {
+                    var href = primaryBtn ? primaryBtn.getAttribute('href') : '';
+                    var isPlaceholder = !href || href.indexOf('[URL_DE_DESCARGA_DEL_APK]') !== -1;
+                    if (isPlaceholder) {
+                        event.preventDefault();
+                    }
+                    showDownloadFeedback(targetToast, isPlaceholder);
+                };
+            }
+
+            if (primaryBtn) {
+                primaryBtn.addEventListener('click', createDownloadHandler(primaryToast));
+            }
+            if (secondaryBtn) {
+                secondaryBtn.addEventListener('click', createDownloadHandler(secondaryToast));
+            }
+
+            // 3. Interactividad del mockup de Google Play Protect
+            var btnDetails = document.getElementById('demo-btn-details');
+            var btnInstall = document.getElementById('demo-btn-install');
+            var screen1 = document.getElementById('mockup-screen-1');
+            var screen2 = document.getElementById('mockup-screen-2');
+            var feedback = document.getElementById('demo-feedback');
+
+            if (btnDetails && btnInstall && screen1 && screen2 && feedback) {
+                btnDetails.addEventListener('click', function () {
+                    btnDetails.classList.add('is-confirmed');
+                    btnInstall.classList.remove('is-confirmed');
+                    screen1.classList.remove('is-emphasized');
+                    screen2.classList.add('is-emphasized');
+
+                    feedback.innerHTML =
+                        '✓ ¡Excelente! Al tocar <strong>«Más detalles»</strong> se despliega la pantalla 2. Ahora tocá <strong>«Instalar sin analizar»</strong> para ver el paso final.';
+                    feedback.classList.add('is-success');
+
+                    if (window.innerWidth < 640) {
+                        screen2.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                });
+
+                btnInstall.addEventListener('click', function () {
+                    btnDetails.classList.add('is-confirmed');
+                    btnInstall.classList.add('is-confirmed');
+                    screen1.classList.remove('is-emphasized');
+                    screen2.classList.add('is-emphasized');
+
+                    feedback.innerHTML =
+                        '✓ ¡Listo! Ese botón inicia la instalación normal y segura de <strong>OvinApp</strong> en tu celular.';
+                    feedback.classList.add('is-success');
+                });
+            }
+
+            // 4. Entrada suave al hacer scroll (solo si el usuario no redujo animaciones)
+            var prefersReduced =
+                window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (!prefersReduced && 'IntersectionObserver' in window) {
+                document.documentElement.classList.add('js-animate');
+                var items = document.querySelectorAll('.reveal');
+
+                var observer = new IntersectionObserver(
+                    function (entries, obs) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-in');
+                                obs.unobserve(entry.target);
+                            }
+                        });
+                    },
+                    { rootMargin: '60px 0px 60px 0px', threshold: 0.01 }
+                );
+
+                items.forEach(function (el) {
+                    observer.observe(el);
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>
