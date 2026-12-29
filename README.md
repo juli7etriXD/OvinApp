@@ -240,7 +240,7 @@ Este proyecto surgió gracias al grupo de mujeres **Manos Laneras**.
 
 - [ ] Videos tutoriales integrados para acompañar el armado del Ovikit y experiencias en escuelas.
 - [ ] Nuevos experimentos y futura integración con sensores de humedad para el kit.
-- [ ] Más actividades y juegos interactivos (incluyendo propuestas de realidad aumentada).
+- [ ] Más actividades y juegos interactivos.
 - [ ] Distribución ampliada (publicación en Google Play Store y evaluación de soporte para Web / iOS).
 
 ---
